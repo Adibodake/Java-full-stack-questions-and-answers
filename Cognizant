@@ -1,0 +1,1210 @@
+--- OOPs Concepts ---
+
+1.  Explain all four OOPs concepts with real-world examples.
+2.  What is Encapsulation? Give a real-time example.
+3.  What is Abstraction? How is it achieved in Java?
+4.  What is Polymorphism? What are its types?
+5.  What is Inheritance? What are the types of inheritance in Java?
+6.  What is the difference between method overloading and method overriding?
+7.  What is the difference between an abstract class and an interface?
+8.  What is the difference between extends and implements?
+9.  What is a subclass?
+10. What is an object? How is it created in Java?
+11. Can we override static methods in Java? Why or why not?
+12. What is loose coupling? How is it achieved in Spring?
+13. What is the difference between encapsulation and abstraction?
+14. Give a real-time example of encapsulation.
+
+--- Keywords & Modifiers ---
+
+15. What is the difference between final, finally, and finalize?
+16. What is the use of the final keyword? Where can it be applied?
+17. What is the use of the static keyword? How do you access a static method?
+18. What is the default keyword in interfaces? When is it used?
+19. What is the synchronized keyword? When do you use it?
+20. What is the transient keyword in Java?
+21. How do you restrict a class from being extended other than using sealed classes?
+
+--- Java 8+ Features ---
+
+22. What are the major features introduced in Java 8?
+23. What is a Functional Interface? Give examples.
+24. What are the types of functional interfaces in Java?
+25. What is a Lambda expression? Write a simple example.
+26. What is the Stream API? How is it used?
+27. What is the difference between Stream API and Collections?
+28. What is the Optional class? Why is it used?
+29. What are the key features of Java 17?
+30. What are the key features of Java 21?
+31. What is pattern matching in Java? Where did you use it in your project?
+
+--- Collections Framework ---
+
+32. What is the difference between ArrayList and LinkedList?
+33. What is the difference between List and Set?
+34. How does HashMap work internally?
+35. How does HashTable work internally?
+36. What is the difference between Collection and Collections?
+37. What is the difference between Comparable and Comparator?
+38. What is the difference between Array and int Array?
+39. What is auto-boxing and unboxing?
+40. What is an Iterator? What are its methods?
+41. What is a Vector? How is it different from ArrayList?
+42. Why do we use ArrayList instead of List interface directly?
+43. Write code: create an ArrayList, add items, convert to Stream, filter, collect back to List.
+44. Write a program to sort a list of employees by salary using Comparator.
+45. Write a program to find duplicate values from a list of employee records.
+
+--- Multithreading ---
+
+46. What is a Thread in Java?
+47. What are the ways to create a Thread in Java?
+48. Explain multithreading with an example.
+49. Write code: create 2 threads — one should sleep and the other should run.
+50. What is Thread.sleep()? Does it release locks?
+
+--- JVM & Memory ---
+
+51. Explain JVM architecture.
+52. What is the difference between JDK, JRE, and JVM?
+53. How does memory management work in Java (JRE)?
+54. Where are local variables, object instances, and static variables stored in memory?
+55. What is the difference between Stack and Heap memory?
+
+--- Exception Handling ---
+
+56. What are the types of exceptions in Java?
+57. What is the difference between checked and unchecked exceptions?
+58. Write code demonstrating try-catch with a custom exception.
+59. What is try-with-resources? Write an example.
+60. What is a custom exception? When do you create one?
+61. How do you handle exceptions in Spring Boot?
+62. What is the @ExceptionHandler annotation? Where is it used?
+
+
+CODING QUESTIONS
+
+--- String Programs ---
+
+63. Write a program to reverse a string.
+
+     1)
+
+        String str="Aditya";
+        String rev="";
+                          
+        for(int i=str.length()-1;i>=0;i--){
+            rev=rev+str.charAt(i);
+        }
+ 
+        System.out.println(rev);
+
+     2) Using StringBuilder
+
+        String str="Aditya";
+        StringBuilder sb=new StringBuilder(str);
+        sb.reverse();
+        System.out.println(sb);
+
+ 
+64. Write a program to check if a string is a palindrome.
+
+ 
+        String str="Madam";
+        String str1=str.toLowerCase();
+        String rev="";
+ 
+        for(int i=str1.length()-1;i>=0;i--){
+            rev=rev+str1.charAt(i);
+        }
+ 
+        if(str1.equals(rev)){
+            System.out.println("String is palindrome");
+        }
+        else{
+            System.out.println("String is not palindrome");
+        }
+    }
+
+65. Write a program to remove spaces from a string.
+
+  1)	String str="Hello this sentence contains space";
+        String result=str.replace(" ","");
+ 
+        System.out.println(result);
+
+
+  2)     String str="Hello this sentence contains space";
+          String result="";
+ 
+        for(int i=0;i<str.length();i++){
+            if(str.charAt(i)!=' '){
+                result=result+str.charAt(i);
+            }
+        }
+ 
+        System.out.println(result);
+ 
+    }
+
+   OP -> Hellothissentencecontainsspace
+ 
+ 
+66. Write a program to count the number of vowels in a string.
+
+        String str = "Hello World";
+        int count = 0;
+
+        str = str.toLowerCase(); // convert to lowercase
+
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+
+            if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                count++;
+            }
+        }
+
+        System.out.println("Number of vowels: " + count);
+ 
+    }
+
+67. Write a program to compress a string: aabbbrrrraadd → a2b3r4a2d2.
+68. Write a program to decompress a string: a3f2k2s3 → aaaffkksss.
+69. Write a program to find the first non-repeating character in a string.
+70. Write a program to check if two strings are anagrams.
+
+class Main {
+    public static void main(String[] args) {
+     String str1="listen";
+     String str2="silent";
+     
+     int[] freq=new int[26];
+     
+     for(int i=0;i<str1.length();i++){
+         freq[str1.charAt(i)-'a']++;
+         freq[str2.charAt(i)-'a']--;
+     }
+     for(int i=0;i<26;i++){
+         if(freq[i]!=0){
+             System.out.println("Not a anagram");
+             return;
+         }
+     }
+     System.out.println("It is anagram");
+     
+    }
+}
+
+
+🔹 Example:
+
+For "listen" and "silent":
+
+Character	Action	freq change
+l	       	    +1	    l→ +1
+s		-1	s → -1
+i		+1	i → +1
+i		-1	i → 0
+
+
+👉 Finally:
+
+If both strings have same characters → all values become 0
+
+71. Write a program to remove duplicates from a string array.
+
+import java.util.HashSet;
+
+ public class RemoveDuplicates {
+ public static void main(String[] args) {
+ String[] arr = {"apple", "banana", "apple", "orange", "banana"};
+
+ HashSet<String> set = new HashSet<>();
+
+ // Add elements to set (duplicates automatically removed)
+ for (int i = 0; i < arr.length; i++) {
+        set.add(arr[i]);
+ }
+
+ // Convert set to array
+ String[] result = set.toArray(new String[0]);
+
+   System.out.println("Array after removing duplicates:");
+ for (int i = 0; i < result.length; i++) {
+
+    System.out.print(result[i] + " ");
+
+  }
+ }
+}
+
+
+
+
+72. Write a program to print all words from a sentence.
+
+public class PrintWords {
+    public static void main(String[] args) {
+        String sentence = "Hello this is Java program";
+
+        String[] words = sentence.split(" "); // split by space
+
+        System.out.println("Words in sentence:");
+        for (int i = 0; i < words.length; i++) {
+            System.out.println(words[i]);
+        }
+    }
+}
+
+Hello
+this
+is
+Java
+program
+
+
+
+
+
+73. Write a program to concatenate two strings.
+
+   1)  class Main {
+    public static void main(String[] args) {
+     String str1="Hello";
+     String str2="World";
+     
+     String result=str1+" "+str2;
+     
+     System.out.println(result);
+    }
+   }
+
+  2)
+      class Main {
+    public static void main(String[] args) {
+     String str1="Hello";
+     String str2="World";
+     
+     String result=str1.concat(" ").concat(str2);
+     
+     System.out.println(result);
+    }
+  }
+
+74. Write a program to count the frequency of a particular character in a string.
+
+
+	import java.util.HashMap;
+	import java.util.ArrayList;
+	class Main {
+    	public static void main(String[] args) {
+     	String str="Hello World";
+     	str=str.toLowerCase();
+     	HashMap<Character,Integer> map=new HashMap<>();
+     
+     	for(int i=0;i<str.length();i++){
+              char ch=str.charAt(i);
+              if(ch==' ') continue;
+         
+         map.put(ch,map.getOrDefault(ch,0)+1);
+    	 }
+     
+    	 System.out.println(map);
+     
+        
+    	}
+   }
+
+OP -> {r=1, d=1, e=1, w=1, h=1, l=3, o=2}
+
+--- Array & Number Programs ---
+
+75. Write a program to find the second largest element in an array.
+
+class Main {
+    public static void main(String[] args) {
+      int[] arr={4,1,5,8,55,3,33};
+      
+      int max=0;
+      int secmax=0;
+      for(int i=0;i<arr.length;i++){
+          if(arr[i]>max){
+              secmax=max;
+              max=arr[i];
+          }else if(arr[i]>secmax && arr[i]!=max){
+              secmax=arr[i];
+          }
+      }
+      System.out.println("Second max element is: "+secmax);
+    }
+
+}
+
+
+76. Write a program to find the largest element in an array.
+class Main {
+    public static void main(String[] args) {
+      int[] arr={4,1,5,8,33,55,3};
+      
+      int max=0;
+      for(int i=0;i<arr.length;i++){
+          if(arr[i]>max){
+              max=arr[i];
+          }
+      }
+          System.out.println("Max ele in an array is: "+max);
+    }
+}
+
+77. Write a program to reverse an integer.
+class Main {
+    public static void main(String[] args) {
+      int num=18942;
+      int rem=0;
+      int rev=0;
+      while(num!=0){
+          rem=num%10;
+          rev=rev*10+rem;
+          num=num/10;
+      }
+      System.out.println(rev);
+    }
+}
+
+
+78. Write a program to reverse an integer and add exception handling.
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      
+      try{
+          System.out.println("Enter a number: ");
+          int num=sc.nextInt();
+          int rem=0;
+          int rev=0;
+      
+      while(num!=0){
+          rem=num%10;
+          rev=rev*10+rem;
+          num=num/10;
+      }
+
+      System.out.println("Reversed number is: "+rev);
+
+      }
+
+      catch(Exception e){
+          System.out.println("Invalid input! Enter coorect input");
+      }
+      finally{
+          sc.close();
+          System.out.println("Program ended");
+      }
+      
+    }   
+
+}
+
+79. Write a program to check if a number is prime.
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      System.out.println("Enter a number");
+      int num=sc.nextInt();
+      boolean isPrime=true;
+      
+      if(num<=1)
+      {
+          isPrime=false;
+      }else{
+          for(int i=2;i<num/2;i++){
+              if(num%i==0){
+                  
+              isPrime=false;
+              break;
+              }
+          }
+      }
+      
+      if(isPrime){
+          System.out.println(num + " is prime");
+      }
+      else{
+          System.out.println(num+ " is not prime");
+      }
+}
+}
+
+
+
+
+80. Write a program to print the Fibonacci series for the nth number.
+81. Write a program to print only even Fibonacci numbers.
+82. Write a program to check if a number is an Armstrong number.
+
+An Armstrong number is a number where:
+	Sum of digits raised to the power of number of digits = the number itself
+Example:
+	• 153 → 1³ + 5³ + 3³ = 153 ✔
+	• 9474 → 9⁴ + 4⁴ + 7⁴ + 4⁴ = 9474 ✔
+	
+
+
+83. Write a program to find the second highest number using Stream API.
+84. Write a program to print duplicate values from a list of employee records.
+85. Write a program to print a left half pyramid pattern.
+
+
+class Main {
+    public static void main(String[] args) {
+       for(int i=0;i<5;i++){
+           for(int j=0;j<i;j++){
+               System.out.print("* ");
+           }
+           System.out.println();
+       }
+    }
+}
+
+* 
+* * 
+* * * 
+* * * *
+
+
+
+
+class Main {
+    public static void main(String[] args) {
+       for(int i=1;i<=4;i++){
+           for(int j=1;j<=i;j++){
+               System.out.print(j+" ");
+           }
+           System.out.println();
+       }
+    }
+}
+
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+
+
+
+86. Write a program to swap two numbers without using a third variable.
+
+class Main {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 20;
+
+        System.out.println("Before swapping: a = " + a + ", b = " + b);
+
+        a = a + b;
+        b = a - b;
+        a = a - b;
+
+        System.out.println("After swapping: a = " + a + ", b = " + b);
+    }
+}
+
+
+--- Collections & Stream Coding ---
+
+87. Write a program: create ArrayList → convert to Stream → filter → collect back to List.
+88. Write a program to find the second highest number using Stream API.
+89. Write a program to sort a list using Comparator.
+90. Write a program to print duplicate and unique values from employee records based on designation.
+91. Write a program to print employee details where department is HR and name is Raj.
+
+
+SPRING BOOT
+
+92.  What is the difference between Spring and Spring Boot? Why did we move from Spring to Spring Boot?
+93.  How does a Spring Boot application start? Walk through the process.
+94.  What annotations are inside @SpringBootApplication?
+95.  What is IoC (Inversion of Control)?
+96.  What is Dependency Injection? What are its types?
+97.  What is the difference between IoC container and Dependency Injection?
+98.  What is the difference between BeanFactory and ApplicationContext?
+99.  What are Bean scopes in Spring Boot?
+100. What is loose coupling in Spring Boot? How is it achieved?
+101. What is MVC architecture? Explain the role of each layer.
+102. What is Maven? Explain Maven architecture.
+103. What is Postman? How did you use it in your project?
+104. What is payment gateway integration? How is it done?
+
+--- Annotations ---
+
+105. What is @SpringBootApplication? What does it combine?
+106. What is @ComponentScan? What does it do?
+107. What is @Autowired? Why do we use it?
+108. What is @Qualifier? When is it used?
+109. What is the difference between @Controller and @RestController?
+110. What is @ResponseBody? Why is it used?
+111. What is the difference between @RequestMapping, @GetMapping, and @PostMapping?
+112. What is @PathVariable? Write an example.
+113. What is @RequestParam? Write an example.
+114. What are @Service, @Repository, and @Component used for?
+115. What is @Transactional? What does it do?
+116. What is @ExceptionHandler? How do you use it globally?
+117. What is @Entity and @Table? What is the difference?
+118. What is @Id and @SequenceGenerator?
+119. What is @Value? How do you inject a property from application.properties?
+120. What is @CrossOrigin? Why is it used?
+121. What is @NotBlank? Where did you use it in your project?
+122. What is @EnableAutoConfiguration?
+123. What are all the annotations you used in your project?
+
+--- Spring Data JPA & ORM ---
+
+124. What is Spring Data JPA? How is it different from JDBC?
+125. What is ORM? What is Hibernate?
+126. What are fetch types in JPA? What is the difference between EAGER and LAZY?
+127. What is the Entity lifecycle in JPA?
+128. What are the methods in EntityManager?
+129. What is @OneToMany and @ManyToOne? How do you use mappedBy?
+130. What relationships have you used in your project?
+131. What is the difference between JPQL and Native Query?
+132. How do you write custom queries in JPA?
+133. What parameters do you use in Repository to communicate with the DB?
+134. What is @SequenceGenerator? Where did you use it?
+
+--- Spring Security & JWT ---
+
+135. Explain Spring Security in detail — Authentication and Authorization.
+136. What is JWT? What does it stand for? Why do we use it?
+137. Where is JWT used in your project?
+138. How and where is the JWT token generated?
+139. How are dashboards assigned based on roles?
+140. How is role-based access control implemented in your project?
+141. How do you restrict a class from being extended in the context of security?
+
+--- Configuration & Application ---
+
+142. What is application.properties? What do you configure in it?
+143. How do you configure database connection in Spring Boot?
+144. Can you connect JS or HTML files in application.properties?
+145. How do you create a Model in Spring Boot?
+146. What is @PageController?
+147. What are design patterns used in Spring? Explain Singleton and Prototype.
+148. What build tool did you use in your project? Why?
+
+
+SQL
+
+--- Core Concepts ---
+
+149. What is the difference between Primary Key and Unique Key? Can a Primary Key store null?
+Primary Key vs Unique Key
+Aspect	Primary Key	Unique Key
+Purpose	Uniquely identifies each row in a table	Ensures uniqueness of column values
+NULL Values	❌ Not allowed	✅ Allowed (usually one NULL, DB-dependent)
+Number per table	Only one primary key	Can have multiple unique keys
+Uniqueness	Must be unique	Must be unique
+Default Behavior	Automatically creates a clustered index (in many DBs)	Creates a unique index
+Use Case	Main identifier (e.g., StudentID)	Alternate identifiers (e.g., Email, RollNo)
+
+Can a Primary Key store NULL?
+👉 No ❌
+	• A Primary Key cannot store NULL values because it must uniquely identify each record. 
+	• NULL means “unknown”, so it cannot act as a unique identifier.
+
+
+150. What is a Foreign Key?
+“A Foreign Key is a column in one table that references the primary key of another table. It is used to establish
+ relationships and maintain referential integrity by ensuring that values in the child table must exist in the parent table.”
+
+Example
+Parent Table (Department)
+DeptID	DeptName
+1	HR
+2	IT
+Child Table (Employee)
+EmpID	Name	DeptID
+101	Rahul	1
+102	Neha	2
+👉 Here:
+	• DeptID in Employee table is a Foreign Key. 
+	• It refers to DeptID (Primary Key) in Department table.
+	
+CREATE TABLE Department (
+   DeptID INT PRIMARY KEY,
+   DeptName VARCHAR(50)
+);
+
+CREATE TABLE Employee (
+   EmpID INT PRIMARY KEY,
+   Name VARCHAR(50),
+   DeptID INT,
+   FOREIGN KEY (DeptID) REFERENCES Department(DeptID)
+);
+
+
+151. What is the difference between DDL and DML commands? Give examples.
+
+DDL vs DML in SQL
+1. DDL (Data Definition Language)
+👉 Used to define or modify the structure of the database (tables, schema).
+🔹 Examples:
+	• CREATE → create table/database 
+	• ALTER → modify table structure 
+	• DROP → delete table/database 
+	• TRUNCATE → remove all data from table 
+
+CREATE TABLE Student (
+   ID INT PRIMARY KEY,
+   Name VARCHAR(50)
+);
+
+2. DML (Data Manipulation Language)
+👉 Used to manipulate data inside tables (records/rows).
+🔹 Examples:
+	• INSERT → add data 
+	• UPDATE → modify data 
+	• DELETE → remove data 
+	• SELECT → retrieve data (sometimes categorized separately as DQL) 
+
+INSERT INTO Student (ID, Name)
+VALUES (1, 'Aditya');
+
+3. Difference Between DDL and DML
+Aspect	DDL	DML
+Full Form	Data Definition Language	Data Manipulation Language
+Purpose	Defines structure (schema)	Manipulates data (rows)
+Affects	Tables, schema	Data inside tables
+Commands	CREATE, ALTER, DROP, TRUNCATE	INSERT, UPDATE, DELETE, SELECT
+Auto Commit	Usually auto-commit	Needs COMMIT/ROLLBACK
+Rollback	❌ Not possible (in many DBs after execution)	✅ Possible
+
+
+152. What are the types of joins in SQL?
+153. Write the command for an Inner Join.
+
+👉 A JOIN in SQL is used to combine rows from two or more tables based on a related column (usually a foreign key → primary key relationship).
+It allows us to fetch meaningful combined data from multiple tables.
+
+Types of Joins in SQL
+Let’s assume two tables for examples:
+Table: Students
+StudentID	Name	CourseID
+1	Aditi	101
+2	Rahul	102
+3	Neha	103
+4	Arjun	NULL
+Table: Courses
+CourseID	CourseName
+101	DBMS
+102	Java
+104	Networks
+
+1. INNER JOIN
+👉 Returns only the matching rows from both tables.
+
+SELECT s.Name, c.CourseName
+FROM Students s
+INNER JOIN Courses c
+ON s.CourseID = c.CourseID;
+Result:
+Name	CourseName
+Aditi	DBMS
+Rahul	Java
+✅ Only rows with matching CourseID appear.
+
+2. LEFT JOIN (LEFT OUTER JOIN)
+👉 Returns all rows from the left table (Students), and matching rows from the right table. If no match → NULL.
+
+SELECT s.Name, c.CourseName
+FROM Students s
+LEFT JOIN Courses c
+ON s.CourseID = c.CourseID;
+Result:
+Name	CourseName
+Aditi	DBMS
+Rahul	Java
+Neha	NULL
+Arjun	NULL
+
+3. RIGHT JOIN (RIGHT OUTER JOIN)
+👉 Returns all rows from the right table (Courses), and matching rows from the left table.
+
+SELECT s.Name, c.CourseName
+FROM Students s
+RIGHT JOIN Courses c
+ON s.CourseID = c.CourseID;
+Result:
+Name	CourseName
+Aditi	DBMS
+Rahul	Java
+NULL	Networks
+
+4. FULL JOIN (FULL OUTER JOIN)  Not used in MY-SQL only used for SQL
+👉 Returns all rows from both tables, with NULL where no match.
+
+SELECT s.Name, c.CourseName
+FROM Students s
+FULL JOIN Courses c
+ON s.CourseID = c.CourseID;
+Result:
+Name	CourseName
+Aditi	DBMS
+Rahul	Java
+Neha	NULL
+Arjun	NULL
+NULL	Networks
+
+5. CROSS JOIN
+👉 Returns Cartesian product = every row of table A with every row of table B.
+
+SELECT s.Name, c.CourseName
+FROM Students s
+CROSS JOIN Courses c;
+Result (4 × 3 = 12 rows):
+Name	CourseName
+Aditi	DBMS
+Aditi	Java
+Aditi	Networks
+Rahul	DBMS
+…	…
+
+6. SELF JOIN
+👉 A table joined with itself.
+Used for hierarchical data (e.g., Employee → Manager).
+
+SELECT e1.Name AS Employee, e2.Name AS Manager
+FROM Employees e1
+JOIN Employees e2
+ON e1.ManagerID = e2.EmpID;
+
+
+
+❌ MySQL does not support FULL OUTER JOIN directly.
+👉 Instead, you achieve the same result using UNION of LEFT JOIN and RIGHT JOIN:
+
+SELECT s.Name, c.CourseName
+FROM Students s
+LEFT JOIN Courses c
+ON s.CourseID = c.CourseID
+
+UNION
+
+SELECT s.Name, c.CourseName
+FROM Students s
+RIGHT JOIN Courses c
+ON s.CourseID = c.CourseID;
+
+
+✅ Interview-Ready Answer
+“A JOIN in SQL is used to combine data from two or more tables based on a related column.
+The main types are:
+	• INNER JOIN → only matching rows 
+	• LEFT JOIN → all left + matching right 
+	• RIGHT JOIN → all right + matching left 
+	• FULL JOIN → all rows from both 
+	• CROSS JOIN → Cartesian product 
+	• SELF JOIN → table joined with itself.”
+
+
+154. What is a subquery? What is the command for it?
+
+Subquery in SQL
+👉 A subquery is a query inside another SQL query.
+	• It is written inside parentheses (). 
+	• The result of the subquery is used by the outer query. 
+	
+Types of Subqueries
+	1. Single-row subquery → Returns only one value. 
+	2. Multi-row subquery → Returns multiple values. 
+	3. Nested subquery → A subquery inside another subquery.
+	
+Example 1: Single-row Subquery
+📌 Find students who scored more than the average marks.
+
+SELECT name, marks
+FROM Students
+WHERE marks > (SELECT AVG(marks) FROM Students);
+🔹 Here:
+	• Inner query → (SELECT AVG(marks) FROM Students) → returns average marks. 
+	• Outer query → selects students with marks greater than that average. 
+
+Example 2: Multi-row Subquery
+📌 Find students enrolled in courses offered by Department 10.
+
+SELECT name
+FROM Students
+WHERE course_id IN (SELECT course_id 
+                    FROM Courses 
+                    WHERE dept_id = 10);
+🔹 Here:
+	• Inner query → gets all course_id from Department 10. 
+	• Outer query → gets students whose course_id matches any of those
+
+
+155. What is GROUP BY? What is HAVING? What is the difference between them?
+156. What is the difference between WHERE and HAVING?
+157. What is normalization? Explain 1NF, 2NF, 3NF.
+
+Normalization Forms
+👉 Normalization = Process of organizing data in a database to reduce redundancy and improve data integrity.
+It is done using Normal Forms.
+
+1NF (First Normal Form)
+Rules:
+	1. Each cell should have atomic (indivisible) values. 
+	2. No repeating groups or arrays. 
+🔹 Example (Not in 1NF):
+StudentID	Name	Subjects
+1	Rahul	Math, Science
+2	Neha	English, History
+	• Subjects has multiple values → Not atomic. 
+🔹 1NF (Correct):
+StudentID	Name	Subject
+1	Rahul	Math
+1	Rahul	Science
+2	Neha	English
+2	Neha	History
+✅ Now, every field has atomic values.
+
+2NF (Second Normal Form)
+Rules:
+	1. Must be in 1NF. 
+	2. No partial dependency → A non-key column should depend on the whole primary key, not just part of it. 
+🔹 Example (Not in 2NF):
+Composite Key = (StudentID, CourseID)
+StudentID	CourseID	StudentName	CourseName
+1	101	Rahul	Math
+2	102	Neha	Science
+	• StudentName depends only on StudentID (part of key). 
+	• CourseName depends only on CourseID (part of key). 
+🔹 2NF (Correct):
+	• Students Table: (StudentID, StudentName) 
+	• Courses Table: (CourseID, CourseName) 
+	• Enrollments Table: (StudentID, CourseID) 
+✅ Removed partial dependency.
+
+3NF (Third Normal Form)
+Rules:
+	1. Must be in 2NF. 
+	2. No transitive dependency → Non-key column should depend only on the primary key, not another non-key column. 
+🔹 Example (Not in 3NF):
+EmpID	EmpName	DeptID	DeptName
+1	Rahul	D1	HR
+2	Neha	D2	Finance
+	• DeptName depends on DeptID, not directly on EmpID. 
+	• This is a transitive dependency. 
+🔹 3NF (Correct):
+	• Employees Table: (EmpID, EmpName, DeptID) 
+	• Departments Table: (DeptID, DeptName) 
+✅ Removed transitive dependency.
+
+BCNF (Boyce-Codd Normal Form)
+Rules:
+	1. Must be in 3NF. 
+	2. For every functional dependency (X → Y), X should be a super key. 
+🔹 Example (Not in BCNF):
+Course	Teacher
+Math	A
+Science	B
+Math	B
+	• Rule: One course is taught by multiple teachers, but one teacher teaches only one course. 
+	• Dependency → Teacher → Course. 
+	• Teacher is not a super key → violates BCNF. 
+🔹 BCNF (Correct):
+	• CourseTeacher Table: (Teacher, Course) 
+✅ Ensures every determinant is a super key.
+
+
+
+158. What is a View in SQL? Why is it used?
+👉 A View is a virtual table in DBMS created using a SQL query.
+	• It does not store data physically; instead, it shows data from one or more tables. 
+	• The data in a view is dynamically fetched from the underlying base tables whenever you query it. 
+
+Syntax
+
+CREATE VIEW view_name AS
+SELECT column1, column2
+FROM table_name
+WHERE condition;
+
+Example
+Suppose we have a STUDENT table:
+StudentID	Name	Course	Marks
+101	Aditya	DBMS	85
+102	Priya	Java	90
+103	Rohan	DBMS	78
+👉 Create a view for only DBMS students:
+
+CREATE VIEW DBMS_Students AS
+SELECT StudentID, Name, Marks
+FROM Student
+WHERE Course = 'DBMS';
+Now querying:
+
+SELECT * FROM DBMS_Students;
+Output (virtual table):
+StudentID	Name	Marks
+101	Aditya	85
+103	Rohan	78
+
+2. Difference Between View and Table
+Aspect	Table	View
+Definition	Stores data physically in the database.	Virtual table based on result of a query.
+Storage	Occupies physical storage.	Does not occupy storage (except materialized views).
+Data	Contains actual data.	Fetches data from base tables dynamically.
+Updation	Can be updated directly.	Some views are read-only (complex ones), simple views can be updatable.
+Dependency	Independent object.	Dependent on underlying base tables.
+Use Case	Store persistent data.	Security (restrict columns/rows), simplify complex queries, present customized data.
+
+✅ Interview-Ready Answer
+A view is a virtual table created from a SQL query. Unlike a table, it does not store data physically but displays data from one or more base tables.
+Difference: A table stores real data, while a view only shows data logically. Views are mainly used for security, simplifying queries, and providing customized data access.
+
+Would you like me to also cover types of views (Simple, Complex, Materialized) with examples? (Interviewers often ask this as a follow-up.)
+ok
+Great 👍 let’s go a bit deeper so you can handle follow-up questions confidently.
+
+Types of Views in DBMS
+1. Simple View
+	• Created from a single table. 
+	• Does not contain functions, joins, or groupings. 
+	• Usually updatable (you can INSERT, UPDATE, DELETE through it). 
+Example:
+
+CREATE VIEW StudentNames AS
+SELECT StudentID, Name
+FROM Student;
+
+2. Complex View
+	• Created from multiple tables (joins, aggregations). 
+	• Usually not updatable (read-only). 
+	• Used to simplify complex queries. 
+Example:
+
+CREATE VIEW StudentCourses AS
+SELECT s.StudentID, s.Name, c.CourseName
+FROM Student s
+JOIN Enrollment e ON s.StudentID = e.StudentID
+JOIN Course c ON e.CourseID = c.CourseID;
+
+3. Materialized View
+	• Unlike normal views, a materialized view stores data physically. 
+	• It improves performance by caching query results. 
+	• Needs to be refreshed to reflect changes in base tables. 
+	• Common in data warehouses for analytical queries. 
+Example (Oracle/PostgreSQL style):
+
+CREATE MATERIALIZED VIEW TopStudents AS
+SELECT StudentID, Name, Marks
+FROM Student
+WHERE Marks > 80;
+
+Summary Table
+Type of View	Based On	Storage	Updatable	Use Case
+Simple View	Single table	No physical storage	Yes (usually)	Restrict access, simplify queries
+Complex View	Multiple tables, joins, functions	No physical storage	No (read-only)	Simplify complex joins
+Materialized View	One or more tables	Physically stores data	Yes (on refresh)	Performance in OLAP, caching
+
+✅ Interview-Ready 2-Liner Answer
+There are three types of views:
+	• Simple View: From a single table, usually updatable. 
+	• Complex View: From multiple tables/joins, usually read-only. 
+	• Materialized View: Stores data physically, improves performance but needs refresh. 
+
+⚡ Tip: If an interviewer asks “Why use a view?”, highlight:
+	• Security → restrict access to certain columns/rows. 
+	• Simplicity → hide complex queries behind a view. 
+	• Performance (Materialized View) → faster query execution in analytics.
+
+159. What are integrity constraints?
+
+👉 A constraint in DBMS is a rule applied on columns or tables to ensure the validity, accuracy, and integrity of data in the database.
+They restrict the type of data that can be stored, preventing invalid or inconsistent data.
+
+Types of Constraints
+1. NOT NULL Constraint
+	• Ensures a column cannot have NULL values. 
+
+CREATE TABLE Student (
+   StudentID INT NOT NULL,
+   Name VARCHAR(50) NOT NULL
+);
+
+2. UNIQUE Constraint
+	• Ensures all values in a column are unique (no duplicates). 
+
+CREATE TABLE Employee (
+   EmpID INT PRIMARY KEY,
+   Email VARCHAR(100) UNIQUE
+);
+
+3. PRIMARY KEY Constraint
+	• Combination of NOT NULL + UNIQUE. 
+	• Identifies each row uniquely. 
+
+CREATE TABLE Department (
+   DeptID INT PRIMARY KEY,
+   DeptName VARCHAR(50)
+);
+
+4. FOREIGN KEY Constraint
+	• Creates a relationship between two tables. 
+	• Ensures values in one table exist in another. 
+
+CREATE TABLE Enrollment (
+   StudentID INT,
+   CourseID INT,
+   FOREIGN KEY (StudentID) REFERENCES Student(StudentID)
+);
+
+5. CHECK Constraint
+	• Ensures values in a column meet a specific condition. 
+
+CREATE TABLE Product (
+   ProductID INT PRIMARY KEY,
+   Price DECIMAL(10,2) CHECK (Price > 0)
+);
+
+6. DEFAULT Constraint
+	• Assigns a default value to a column if no value is provided. 
+
+CREATE TABLE Orders (
+   OrderID INT PRIMARY KEY,
+   Status VARCHAR(20) DEFAULT 'Pending'
+);
+
+✅ Interview-Ready Answer
+Constraints in DBMS are rules applied to table columns to maintain data integrity and accuracy.
+Common constraints are:
+	• NOT NULL (no null values), 
+	• UNIQUE (no duplicates), 
+	• PRIMARY KEY (unique + not null), 
+	• FOREIGN KEY (referential integrity), 
+	• CHECK (condition-based), 
+	• DEFAULT (default value). 
+
+⚡ Quick Trick for Recall in Interview:
+Think of constraints as traffic rules 🚦 → they ensure that data flows safely and correctly in the database.
+
+
+
+160. What is pattern matching in SQL? Give an example.
+
+161. What is PL/SQL? How is it different from SQL?
+
+--- SQL Queries (write by hand) ---
+
+162. Write a query to find the second highest salary.
+163. Write a query to find the second highest salary using DENSE_RANK.
+164. Write a query to retrieve the top 10 records from a table.
+165. Write a query to retrieve records 11 to 20 from a table.
+166. Write a query to find employee names that start with 'R'.
+167. Write a query to find duplicate email addresses in a company.
+168. Write a query to join two tables and get the department name for each employee.
+169. Write a query to add a new column to an existing table.
+170. Write a query using GROUP BY and HAVING.
+171. Write a query to find the count of employees in each department.
+172. Write a query to join two tables where two different rows act as primary keys.
+173. Write a query to find unique values and display department, HR where employee name is Raj.
+
+
+PROJECT QUESTIONS
+
+174. Introduce yourself and explain your project.
+175. Explain your project to a client who has no technical knowledge.
+176. What is your role in the project? Which module did you work on?
+177. Explain the architecture and flow of your project.
+178. Why did you use monolithic architecture instead of microservices?
+179. Why did you create two separate projects — one for backend and one for MVC?
+180. Why didn't you use entity classes in the MVC project?
+181. How does data flow through your project from frontend to database?
+182. How is the database connected in your project?
+183. How does the login page work? Explain the MVC flow and the login.html file.
+184. How is authentication implemented in your project?
+185. How is authorization / role-based access implemented?
+186. How are dashboards assigned according to user roles?
+187. How is the frontend connected to the backend?
+188. How is data stored in the database?
+189. How did you implement the admin module?
+190. How did you handle exceptions in your project?
+191. What annotations did you use in your Spring application?
+192. What DB tools did you use in your project?
+193. How did you handle conflicts in your project (Git)?
+194. If there are two Java files, how do you run them?
+195. Show your project code and explain a specific module.
+
+
+MICROSERVICES & CLOUD
+
+196. What are Microservices? What are their advantages?
+197. What is the difference between Microservices and Monolithic architecture?
+198. What is an API Gateway? What does it do?
+199. How do microservices communicate with each other?
+200. What is CI/CD? How does it work?
+201. What services does Cloud provide?
+202. Name some compute, storage, database, and serverless services on AWS/Azure.
+
+
+ GIT
+
+203. Explain the Git flow: working directory → staging → local repo → remote repo.
+204. What is git checkout? How do you create a new branch?
+205. What is the staging area in Git?
+206. How do you resolve merge conflicts in Git?
+207. What are the common Git commands you have used?
+
+
+TESTING
+
+208. What is the difference between Unit Testing and Integration Testing?
+209. What is JUnit? What are the types of test annotations in JUnit?
+210. What is Mockito? How do you use @Mock and @InjectMocks?
+211. Explain test cases you have written in your project.
+
+
+FRONTEND BASICS
+
+212. What is event handling in JavaScript? Give an example.
+213. What is addEventListener? Write an example.
+214. What is the DOM? How do you manipulate it using JavaScript?
+215. What is the difference between relative, fixed, and absolute positioning in CSS?
+216. What are the basic HTML and CSS concepts used in your project?
+
+
+ BEHAVIORAL & HR
+
+217. Tell me about yourself. (2-minute self introduction)
+218. Explain your project briefly.
+219. Why did you choose Java as your primary programming language?
+220. How do you rate yourself in Java? Justify your rating.
+221. What have you achieved during your training?
+222. Are you willing to relocate?
+223. Are you willing to work in shifts?
+224. Are you willing to learn new technologies if the project requires it?
+225. How would you handle a technology change in the company?
+226. Do you have any questions for us?
+
+
+HIGH FREQUENCY TOPICS
+
+
+JAVA        : OOPs (4 concepts), final/finally/finalize, Java 8 features,
+              ArrayList vs LinkedList, HashMap internals, Comparable vs Comparator
+
+CODING      : Reverse string, Palindrome, Second largest in array,
+              String compression, Prime number, Swap without third variable,
+              ArrayList → Stream → Filter → List, Two threads
+
+SQL         : Second highest salary, Pagination (top 10, 11-20),
+              Duplicate emails, Inner Join, GROUP BY + HAVING
+
+SPRING BOOT : @SpringBootApplication internals, @Controller vs @RestController,
+              All annotations, IoC vs DI, JWT flow, application.properties
+
+PROJECT     : 2-min project explanation, architecture flow, auth/JWT,
+              role-based access, how data flows, your specific module
